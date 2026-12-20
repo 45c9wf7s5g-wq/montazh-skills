@@ -51,6 +51,13 @@ scenes.forEach((sc, i) => {
   });
   sc.querySelectorAll('.ring').forEach(r => { r.innerHTML = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" pathLength="1"/></svg>'; });
   sc.querySelectorAll('.loop').forEach(r => { r.innerHTML = '<svg viewBox="0 0 600 300"><path pathLength="1" d="M20 220 C 120 40, 300 40, 300 150 S 480 260, 580 80"/></svg>'; });
+  // график удержания: <div class="graph" data-shape="hook|build|pay|good" data-in="сек"></div>
+  const SH = { hook: 'M20 20 C 40 170, 60 215, 130 228 L 580 252', build: 'M20 20 C 70 60, 120 70, 220 85 C 310 100, 330 215, 420 232 L 580 250',
+    pay: 'M20 20 C 70 55, 140 70, 300 85 L 470 100 C 525 110, 545 225, 580 258', good: 'M20 20 C 60 45, 120 58, 300 66 L 580 82' };
+  sc.querySelectorAll('.graph').forEach(g => {
+    const d = SH[g.dataset.shape] || g.dataset.shape;
+    g.innerHTML = `<svg viewBox="0 0 600 280"><path class="gl" pathLength="1" d="${d}"/><g class="ax"><line x1="20" y1="270" x2="590" y2="270"/><line x1="20" y1="10" x2="20" y2="270"/><text x="28" y="22">100%</text><text x="28" y="148">50%</text></g></svg>`;
+  });
   sc.querySelectorAll('.clouds').forEach(c => {
     // облака-шторка: пухлые облака проезжают через кадр и закрывают склейку
     const n = num(c.dataset.n, 9);
@@ -188,9 +195,10 @@ function render(t) {
       const p = inout((lt - num(g.dataset.in)) / num(g.dataset.gdur, 0.8));
       g.style.setProperty('--p', p.toFixed(3));
     });
-    sc.querySelectorAll('.ring, .loop').forEach(r => {
+    sc.querySelectorAll('.ring, .loop, .graph').forEach(r => {
       const p = inout((lt - num(r.dataset.in)) / num(r.dataset.ldur, 0.8));
-      r.querySelector('circle, path').style.strokeDashoffset = (1 - p).toFixed(3);
+      r.querySelector('.gl, circle, path').style.strokeDashoffset = (1 - p).toFixed(3);
+      if (r.classList.contains('graph')) return;
       r.style.opacity = r.dataset.out !== undefined ? 1 - ease((lt - num(r.dataset.out)) / 0.3) : 1;
       r.style.filter = '';
       if (r.classList.contains('ring')) r.style.transform = `translate(-50%,-50%) scale(${(0.9 + 0.1 * ease((lt - num(r.dataset.in)) / 0.7)).toFixed(3)})`;
