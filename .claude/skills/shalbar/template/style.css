@@ -1,0 +1,170 @@
+/* «Шалбар»: шрифты, фоны и элементы. Кадр 1080×1920. */
+@font-face { font-family: Cond; src: url(a/fonts/Condensed.ttf); font-weight: 900; }
+@font-face { font-family: Rnd; src: url(a/fonts/Rounded.ttf); font-weight: 200 1000; }
+@font-face { font-family: Scr; src: url(a/fonts/Script.ttf); }
+@font-face { font-family: Mont; src: url(a/fonts/Montserrat.ttf); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: Mont, sans-serif; position: relative; -webkit-font-smoothing: antialiased;
+  --pink: #e8798f; --pink2: #f4a7b5; --rose: #c75a73; --cream: #f6efe9; --ink: #1d1a1c; --sky: #4f9be6; --shadow: 0 40px 90px rgba(70,20,40,.22); }
+
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; transform-origin: 50% 50%; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; perspective: 1800px; }
+.top { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+
+/* ФОНЫ: data-bg */
+.bg { position: absolute; inset: -60px; background-size: cover; background-position: center; }
+.bg.cream { background: radial-gradient(60% 40% at 30% 20%, #fff8f3 0, transparent 70%), radial-gradient(60% 40% at 80% 85%, #f6dfe0 0, transparent 70%), #f3ebe4; }
+.bg.blackg { background: radial-gradient(90% 60% at 80% 10%, #4a4a4e 0, transparent 60%), linear-gradient(160deg, #2b2b2e, #0b0b0c 60%); }
+.bg.pink { background: radial-gradient(70% 45% at 50% 30%, #f6a5b6 0, transparent 70%), #e27b90; }
+.bg.rose { background: radial-gradient(70% 45% at 50% 30%, #d77b90 0, transparent 70%), #b85a70; }
+.bg.sky { background: radial-gradient(40% 10% at 20% 75%, rgba(255,255,255,.95) 0, transparent 70%), radial-gradient(45% 9% at 85% 35%, rgba(255,255,255,.85) 0, transparent 70%), radial-gradient(35% 7% at 60% 92%, rgba(255,255,255,.9) 0, transparent 70%), linear-gradient(#2f7fdc 0, #6fb0f0 55%, #d6e9fb 100%); }
+.bg.lilac { background: radial-gradient(60% 40% at 30% 30%, #b9b4e6 0, transparent 70%), #8f8ccc; }
+.bg.dusk { background: radial-gradient(70% 18% at 30% 62%, rgba(255,190,140,.95) 0, transparent 70%), radial-gradient(60% 12% at 80% 40%, rgba(255,160,170,.8) 0, transparent 70%), linear-gradient(#8a86c2 0, #d79bb0 45%, #f5b58c 75%, #f7d0a6 100%); }
+.bg.photo { filter: blur(8px); transform: scale(1.06); }
+
+/* ===== ТЕКСТ (все — с data-w или data-at/data-step) ===== */
+.tx, .cap { position: absolute; }
+.tx .w, .cap .w { display: inline-block; opacity: 0; will-change: transform; }
+/* 1) MEGA — узкий высокий капс (главный шрифт стиля). Цвет: белый / розовый / чёрный */
+.mega { font-family: Cond; font-weight: 900; font-size: 300px; line-height: .86; letter-spacing: -.01em; color: #fff; text-transform: uppercase; transform-origin: 0 0; white-space: nowrap; }
+.mega.sq { transform: scaleX(.78); }                 /* ещё уже, как в референсе */
+.mega.low { text-transform: none; }                 /* строчными, как «так говорю» */
+.mega.pk { color: var(--pink); } .mega.dk { color: var(--ink); }
+.mega.metal { background: linear-gradient(180deg, #fff 0, #d9d9dc 45%, #8d8d92 100%); -webkit-background-clip: text; color: transparent; }
+/* 2) RND — круглый жирный розовый (как «Раскадровку») */
+.rnd { font-family: Rnd; font-weight: 900; font-size: 110px; line-height: 1; color: var(--pink); letter-spacing: -.01em; white-space: nowrap; }
+.rnd.wh { color: #fff; }
+/* 3) BR — мелкие подписи в квадратных скобках «[ случилось ]» */
+.br { font-family: Mont; font-weight: 400; font-size: 34px; color: var(--pink); letter-spacing: .02em; white-space: nowrap; }
+.br .b { opacity: .8; }
+.br.wh { color: #fff; } .br.dk { color: #333; }
+/* 4) SCR — тонкая рукопись (как «это»), белая или розовая */
+.scr { font-family: Scr; font-size: 170px; line-height: 1; color: #fff; white-space: nowrap; text-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.scr.pk { color: var(--pink); }
+/* 5) CAP — две строки (тонкая + жирная), если нужен обычный текст */
+.cap { top: 300px; left: 90px; right: 90px; text-align: center; color: var(--ink); }
+.cap .l1 { font-weight: 400; font-size: 54px; line-height: 1.15; }
+.cap .l2 { font-family: Rnd; font-weight: 900; font-size: 84px; line-height: 1.1; color: var(--pink); margin-top: 6px; }
+.cap.wh { color: #fff; } .cap.wh .l2 { color: #fff; }
+
+/* ===== КЛИП (видео из исходников, кадрами) =====
+   <img class="clip" data-seq="media/clips/asmr" data-n="150" data-at="0" style="..."> */
+.clip { position: absolute; object-fit: cover; display: block; background: #222; }
+.clip.full { inset: 0; width: 100%; height: 100%; }
+
+/* КАРТОЧКА С ВИДЕО, скруглённая, с тенью; .tilt — 3D-наклон (--ry, --rx) */
+.card { position: absolute; border-radius: 36px; overflow: hidden; box-shadow: var(--shadow); background: #222; }
+.card > .clip, .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card.tilt { rotate: var(--ax, 0 1 0) var(--ry, 18deg); }
+.card.edge { outline: 3px solid #fff; outline-offset: -3px; }
+.card.sel::after { content: ''; position: absolute; inset: 0; border: 3px solid #4f8cf7; border-radius: inherit; }
+
+/* РАМКА С НАПРАВЛЯЮЩИМИ (розовые линии вокруг кадра, как «целый день») */
+.guides { position: absolute; --p: 0; pointer-events: none; }
+.guides i { position: absolute; background: var(--pink); }
+.guides i:nth-child(1) { left: -400px; right: -400px; top: 0; height: 3px; transform: scaleX(var(--p)); }
+.guides i:nth-child(2) { left: -400px; right: -400px; bottom: 0; height: 3px; transform: scaleX(var(--p)); }
+.guides i:nth-child(3) { top: -500px; bottom: -500px; left: 0; width: 3px; transform: scaleY(var(--p)); }
+.guides i:nth-child(4) { top: -500px; bottom: -500px; right: 0; width: 3px; transform: scaleY(var(--p)); }
+
+/* ФАСАД С ОКНОМ (бесконечный зум «из окна на улицу»).
+   <div class="facade"><div class="win" style=".."><img class="clip" ...></div></div> */
+.facade { position: absolute; left: 0; top: -300px; width: 1080px; height: 2520px; background:
+  radial-gradient(14% 6% at 20% 20%, rgba(255,255,255,.18) 0, transparent 70%), radial-gradient(10% 5% at 70% 60%, rgba(255,255,255,.14) 0, transparent 70%),
+  radial-gradient(12% 5% at 40% 85%, rgba(255,255,255,.16) 0, transparent 70%), linear-gradient(90deg, rgba(0,0,0,.08), transparent 20%, transparent 80%, rgba(0,0,0,.1)), var(--wall, #d9b99a);
+  box-shadow: 0 0 0 4000px var(--wall2, transparent); }
+.win { position: absolute; background: #fff; padding: 22px; box-shadow: 0 30px 50px rgba(0,0,0,.25), inset 0 0 0 4px #e8e1d8; }
+.win .clip { position: relative; width: 100%; height: 100%; }
+.win::after { content: ''; position: absolute; inset: 22px; background: linear-gradient(#fff, #fff) 50% 0 / 14px 100% no-repeat, linear-gradient(#fff, #fff) 0 38% / 100% 14px no-repeat; pointer-events: none; }
+.win.plain::after { display: none; }
+.sill { position: absolute; height: 34px; background: linear-gradient(#fff, #e3dbd0); box-shadow: 0 18px 30px rgba(0,0,0,.2); }
+
+/* ТЕЛЕФОН (чёрный iPhone): <div class="phone" style="left;top;width:460px"><div class="screen">…</div></div> */
+.phone { position: absolute; width: 460px; aspect-ratio: 9 / 19.4; border-radius: 70px; padding: 15px; background: linear-gradient(145deg, #3a3a3f, #0f0f12); box-shadow: var(--shadow), inset 0 0 0 3px rgba(255,255,255,.12); }
+.phone::before { content: ''; position: absolute; top: 34px; left: 50%; translate: -50% 0; width: 30%; height: 36px; border-radius: 20px; background: #000; z-index: 3; }
+.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 56px; overflow: hidden; background: #111; }
+.phone .screen > .clip, .phone .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone.white { background: linear-gradient(145deg, #fff, #e6e3ea); }
+
+/* НОУТБУК (MacBook, космос-серый): <div class="laptop" style="left;top;width:900px"><div class="screen">…</div></div> */
+.laptop { position: absolute; width: 900px; }
+.laptop .screen { position: relative; aspect-ratio: 16 / 10.4; border-radius: 30px 30px 6px 6px; border: 16px solid #111; border-bottom-width: 26px; overflow: hidden; background: #0d0d10; box-shadow: var(--shadow); }
+.laptop .screen > .clip, .laptop .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.laptop::after { content: ''; display: block; height: 30px; margin: 0 -60px; border-radius: 4px 4px 34px 34px; background: linear-gradient(#9a9aa0, #57575c 60%, #2e2e31); }
+.laptop.top-view::after { display: none; }
+
+/* ЧАТ-ПУЗЫРИ (как «Привет! Смонтируешь видео?»): <div class="bub" ...>текст</div>, .pk — розовый, .me — справа */
+.bub { position: absolute; padding: 26px 40px; border-radius: 46px; background: linear-gradient(#fff, #f2f0f2); color: #555; font-size: 38px; font-weight: 500; box-shadow: 0 18px 40px rgba(0,0,0,.18), inset 0 -4px 0 rgba(0,0,0,.05); white-space: nowrap; }
+.bub.pk { background: linear-gradient(#f39aab, #e27b90); color: #fff; }
+.bub::after { content: ''; position: absolute; bottom: 6px; left: -8px; width: 30px; height: 30px; background: inherit; border-radius: 0 0 0 30px; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+.bub.me::after { left: auto; right: -8px; transform: scaleX(-1); }
+.bub.empty { width: 520px; height: 96px; }
+
+/* ПИЛЮЛЯ-ГЕОТЕГ / ТЕГ */
+.pill { position: absolute; padding: 18px 34px; border-radius: 60px; font-weight: 600; font-size: 38px; background: #fff; color: var(--ink); box-shadow: 0 14px 34px rgba(0,0,0,.15); white-space: nowrap; display: flex; align-items: center; gap: 14px; }
+.pill img { width: 54px; }
+.pill.pk { background: var(--pink); color: #fff; } .pill.dk { background: #1d1a1c; color: #fff; }
+
+/* ИКОНКА-КНОПКА (3D «таблетка», как иконки в референсе) */
+.ibtn { position: absolute; width: 150px; height: 150px; border-radius: 42px; background: linear-gradient(#fff, #ece8ee); box-shadow: 0 18px 34px rgba(0,0,0,.18), inset 0 -6px 0 rgba(0,0,0,.06); display: grid; place-items: center; }
+.ibtn img { width: 96px; }
+.ico { position: absolute; width: 150px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.2)); }
+
+/* КУРСОР-СТРЕЛКА: <div class="cursor" data-path="x,y,сек x,y,сек" data-click="сек"></div> */
+.cursor { position: absolute; width: 120px; height: 120px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); z-index: 30; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-6.5 1.5L16 20l-3 1.5-3.5-7.5L4 18z' fill='white' stroke='%23e8798f' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* КОЛЬЦО и ПЕТЛЯ-ЛИНИЯ (розовая или белая толстая линия рисуется) */
+.ring { position: absolute; aspect-ratio: 1; pointer-events: none; }
+.ring svg { width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
+.loop { position: absolute; width: 900px; pointer-events: none; }
+.loop svg { width: 100%; overflow: visible; }
+.loop path { fill: none; stroke: var(--lc, var(--pink)); stroke-width: var(--lw, 22px); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* ОБЛАКА-ШТОРКА: <div class="clouds" data-in="сек"></div> — лучше класть в .top */
+.clouds { position: absolute; inset: 0; display: none; z-index: 40; }
+.clouds img { position: absolute; filter: drop-shadow(0 20px 30px rgba(60,80,120,.25)); }
+
+/* ПИН КАРТЫ (геолокация) */
+.pin { position: absolute; width: 130px; height: 130px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--pink); box-shadow: 0 20px 30px rgba(0,0,0,.22); }
+.pin::after { content: ''; position: absolute; inset: 36px; border-radius: 50%; background: #fff; }
+
+/* БОЛЬШАЯ ЦИФРА-НОМЕР */
+.num { position: absolute; font-family: Cond; font-weight: 900; font-size: 520px; line-height: .8; color: var(--pink); }
+
+/* ЗВУКОВАЯ ВОЛНА */
+.wave { position: absolute; display: flex; align-items: center; gap: 10px; height: 180px; }
+.wave i { flex: 1; border-radius: 10px; background: var(--wc, #fff); }
+
+/* СВЕТ */
+.glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--c, #ffb3cc); filter: blur(90px); opacity: .7; }
+.shade { position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0,0,0,.55)); pointer-events: none; }
+.shade.topd { background: linear-gradient(rgba(0,0,0,.55), transparent 45%); }
+
+/* ГРАФИК УДЕРЖАНИЯ (тёмная карточка, розовая линия рисуется): <div class="graph" data-shape="hook" data-in="0.2" data-ldur="1" style="left;top;width:820px"></div>
+   формы: hook (обрыв в начале), build (провал в середине), pay (обрыв в конце), good (ровно до конца) или свой path */
+.graph { position: absolute; width: 820px; padding: 34px 40px 26px; border-radius: 34px; background: #121216; box-shadow: var(--shadow); }
+.graph svg { width: 100%; overflow: visible; display: block; }
+.graph .gl { fill: none; stroke: #ff4fd8; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 8px rgba(255,79,216,.7)); }
+.graph .ax line { stroke: rgba(255,255,255,.18); stroke-width: 2; }
+.graph .ax text { fill: rgba(255,255,255,.45); font: 500 18px Mont; }
+/* КРЕСТИК перед словом (без пробелов внутри .tx): <s>✕</s>ХУК */
+.no, .tx s { text-decoration: none; color: #ff3b5c; font-family: Mont; font-weight: 900; margin-right: .1em; }
+/* СТРЕЛКА-УКАЗАТЕЛЬ (рисованная, красная): <i class="arrow" data-in style="left;top;rotate:..deg"></i> */
+.arrow { position: absolute; width: 170px; height: 120px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 120'%3E%3Cpath d='M10 110 C 50 100, 110 70, 150 18 M150 18 L 112 26 M150 18 L 146 58' fill='none' stroke='%23ff3b5c' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* ЧЕК-ПЛАШКА с галочкой: <div class="chk">текст</div> */
+.chk { position: absolute; padding: 14px 26px; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 700; font-size: 34px; box-shadow: 0 12px 26px rgba(0,0,0,.15); white-space: nowrap; }
+.chk::after { content: ' ✓'; color: #19b36b; font-weight: 900; }
+
+/* МИНИ-РИЛС (экран без видео): <div class="reel" data-play="0" data-pdur="3"><b>текст</b></div>
+   внутри телефона/ноутбука/карточки; полоска просмотра внизу бежит сама; .reel.pk / .reel.sky — другой фон */
+.reel { position: absolute; inset: 0; --p: 0; background: radial-gradient(70% 40% at 50% 35%, #3a3340 0, transparent 70%), linear-gradient(#1d1a22, #0d0c10); display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; }
+.reel.pk { background: radial-gradient(70% 45% at 50% 35%, #f6a5b6 0, transparent 70%), #e27b90; }
+.reel.sky { background: linear-gradient(#2f7fdc, #9cc8f5); }
+.reel.cream { background: #f3ebe4; color: var(--ink); }
+.reel b { font-family: Cond; font-weight: 900; font-size: 1em; line-height: .9; text-transform: uppercase; padding: 0 .3em; }
+.reel::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: 5%; height: 8px; border-radius: 8px; background: rgba(255,255,255,.3); }
+.reel::after { content: ''; position: absolute; left: 6%; bottom: 5%; height: 8px; width: calc(88% * var(--p)); border-radius: 8px; background: #ff4fd8; box-shadow: 0 0 10px #ff4fd8; }
+.reel .play { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); top: 50%; left: 50%; translate: -50% -50%; }
+.reel .play::after { content: ''; position: absolute; left: 38%; top: 28%; border-left: 34px solid #fff; border-top: 22px solid transparent; border-bottom: 22px solid transparent; }
