@@ -190,6 +190,11 @@ function render(t) {
         img.style.transform = `scale(${(1 + 0.15 * Math.sin(k)).toFixed(3)})`;
       });
     });
+    // мини-рилс: полоска просмотра бежит (data-play — старт, data-pdur — длительность, data-pto — до скольки, 0..1)
+    sc.querySelectorAll('.reel').forEach(r => {
+      const p = clamp((lt - num(r.dataset.play, 0)) / num(r.dataset.pdur, 3)) * num(r.dataset.pto, 1);
+      r.style.setProperty('--p', p.toFixed(3));
+    });
     // линии-направляющие и петли рисуются
     sc.querySelectorAll('.guides').forEach(g => {
       const p = inout((lt - num(g.dataset.in)) / num(g.dataset.gdur, 0.8));
