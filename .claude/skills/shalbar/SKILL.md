@@ -54,10 +54,14 @@ description: «Шалбар» — монтирует вертикальные р
 - Камера: `data-z="от,до"` масштаб, `data-zo` точка зума, `data-zd` длительность, `data-zt` старт, `data-zr` поворот, `data-zx/zy` сдвиг, `data-ze="expo|ease|lin"`.
 - Вход сцены `data-tin`: `blur` (по умолч.), `cut`, `whip`, `rise`, `spin`. Выход берётся от следующей сцены.
 - Клип: `<img class="clip" data-seq="media/clips/имя" data-n="кадров" data-at="сдвиг" data-loop data-speed="0.8" data-audio="media/clips/имя.m4a" data-avol="1">`; `.clip.full` — на весь экран.
+- **График удержания:** `<div class="graph" data-shape="hook|build|pay|good" data-in="0.1" data-ldur="0.9">` — тёмная карточка, неоновая линия рисуется (обрыв в начале / в середине / в конце / ровно). Рядом `<i class="arrow" data-in data-pop style="rotate:..deg">` и слово `<div class="tx mega"><s>✕</s>HOOK</div>` (внутри `<s>` без пробелов).
+- **Мини-рилс без видео:** `<div class="reel pk" data-play="0" data-pdur="3" data-pto="0.6" style="font-size:120px"><b>текст</b></div>` внутри телефона/ноутбука/окна/карточки — полоска просмотра бежит; `<i class="play"></i>` — кнопка. Фоны: без класса тёмный, `pk`, `sky`, `cream`. Годится, когда своих исходников нет.
+- **Чек-плашки:** `<div class="chk">asked</div>` — белая плашка с зелёной галочкой.
 - Элементы: `.phone`, `.laptop`, `.card(.tilt .edge)`, `.facade`+`.win(.plain)`+`.sill`, `.bub`, `.pill`, `.pin`, `.num`, `.ibtn`, `.ico`, `.cursor[data-path data-click]`, `.guides`, `.loop`, `.ring`, `.wave`, `.glow`, `.shade`.
 - Появление любого элемента: `data-in`, `data-from="left|right|bottom|top|flip|none"`, `data-pop`, `data-out`, `data-float`, `data-drift`, `data-sfx="pop|whoosh|click|ding|thud"`.
 
 ## Правила
+- Язык роликов — как у пользователя/исходника: если исходник на английском, спроси или делай на английском. Не смешивай с прошлыми роликами, если не просили.
 - Видео пользователя — главное, графика его обрамляет. Лица не закрывать текстом.
 - Не больше 1 огромного слова + 2 мелких на кадр. Розовый — единственный яркий цвет.
 - Тёмная сцена — для начала и финала. Между ними кремовый/розовый/небо.
